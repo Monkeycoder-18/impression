@@ -66,6 +66,13 @@ add_action( 'acf/init', function () {
                         'type'  => 'text',
                     ],
                     [
+                        'key'          => 'field_faq_tab_intro',
+                        'label'        => 'Subtitle',
+                        'name'         => 'intro',
+                        'type'         => 'text',
+                        'instructions' => 'Optional short line shown above the questions, e.g. "Care for your body, nurture your mind."',
+                    ],
+                    [
                         'key'           => 'field_faq_tab_image',
                         'label'         => 'Image',
                         'name'          => 'image',

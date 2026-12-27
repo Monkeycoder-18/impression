@@ -196,3 +196,40 @@ require get_template_directory() . '/inc/acf-promotion.php';
 require get_template_directory() . '/inc/acf-footer.php';
 require get_template_directory() . '/inc/contact-form.php';
 
+
+// ──────────────────────────────────────────────
+// Minimal line icons for info cards (Treatment Page).
+// Paths adapted from Lucide icons (ISC licence).
+// ──────────────────────────────────────────────
+function impression_line_icon( $name ) {
+    $paths = [
+        'leaf'     => '<path d="M12.67 19a2 2 0 0 0 1.42-.59l6.15-6.17a6 6 0 0 0-8.49-8.49L5.59 9.91A2 2 0 0 0 5 11.33V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/>',
+        'calendar' => '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>',
+        'sparkle'  => '<path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4"/>',
+        'shield'   => '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+        'timer'    => '<path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/>',
+        'sun'      => '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+    ];
+    if ( empty( $paths[ $name ] ) ) {
+        return '';
+    }
+    return '<svg class="line-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $paths[ $name ] . '</svg>';
+}
+
+
+// ──────────────────────────────────────────────
+// Home page "Discover Care →" text link.
+// $context is read out by screen readers, since many links share the same text.
+// ──────────────────────────────────────────────
+function impression_home_link( $link, $context = '' ) {
+    if ( empty( $link['url'] ) ) {
+        return;
+    }
+    printf(
+        '<a class="home-link" href="%s"%s>%s%s <span aria-hidden="true">&rarr;</span></a>',
+        esc_url( $link['url'] ),
+        empty( $link['target'] ) ? '' : ' target="' . esc_attr( $link['target'] ) . '" rel="noopener"',
+        esc_html( $link['title'] ),
+        $context ? '<span class="visually-hidden">: ' . esc_html( $context ) . '</span>' : ''
+    );
+}

@@ -5,6 +5,12 @@
  */
 get_header();
 
+// Tab id from its name, so links can open a tab: "Body Wellness" -> #faq-body-wellness.
+function impression_faq_pane_id( $tab, $index ) {
+    $slug = sanitize_title( $tab['name'] ?? '' );
+    return 'faq-' . ( $slug ? $slug : $index );
+}
+
 $hero_badge     = get_field( 'faq_hero_badge' );
 $hero_title     = get_field( 'faq_hero_title' );
 $hero_highlight = get_field( 'faq_hero_highlight' );
@@ -48,7 +54,7 @@ $help_link      = get_field( 'faq_help_button_link' );
         <?php if ( $tabs ) : ?>
             <ul class="nav faq-tabs justify-content-center mb-5 flex-wrap gap-2" id="faqTabs" role="tablist">
                 <?php foreach ( $tabs as $ti => $tab ) :
-                    $pane_id = 'faq-tab-' . $ti;
+                    $pane_id = impression_faq_pane_id( $tab, $ti );
                     $active  = $ti === 0;
                     ?>
                     <li class="nav-item" role="presentation">
@@ -66,7 +72,7 @@ $help_link      = get_field( 'faq_help_button_link' );
 
             <div class="tab-content">
                 <?php foreach ( $tabs as $ti => $tab ) :
-                    $pane_id = 'faq-tab-' . $ti;
+                    $pane_id = impression_faq_pane_id( $tab, $ti );
                     $active  = $ti === 0;
                     $image   = $tab['image'] ?? null;
                     $groups  = $tab['groups'] ?? [];
@@ -80,6 +86,10 @@ $help_link      = get_field( 'faq_help_button_link' );
                                              alt="<?php echo esc_attr( $image['alt'] ? $image['alt'] : ( $tab['name'] ?? '' ) ); ?>"
                                              class="faq-tab-intro-img">
                                     </div>
+                                <?php endif; ?>
+
+                                <?php if ( ! empty( $tab['intro'] ) ) : ?>
+                                    <p class="faq-tab-subtitle"><?php echo esc_html( $tab['intro'] ); ?></p>
                                 <?php endif; ?>
 
                                 <?php foreach ( $groups as $gi => $group ) :
@@ -151,5 +161,34 @@ $help_link      = get_field( 'faq_help_button_link' );
         </div>
     </div>
 </section>
+
+<script>
+// Open the tab named in the link, e.g. the-care-guide/#faq-body-wellness,
+// or a single question, e.g. #faq-q-1-0-4 (tab, group, question; counted from 0).
+// Runs after load so it wins over the browser's own jump to the matching panel.
+window.addEventListener('load', function () {
+    function openTabFromHash() {
+        var target   = location.hash && document.getElementById(location.hash.slice(1));
+        var question = target && target.classList.contains('accordion-collapse') ? target : null;
+        var pane     = question ? question.closest('.tab-pane') : target;
+        var btn      = pane && document.querySelector('.faq-tab-btn[data-bs-target="#' + pane.id + '"]');
+        if (btn && window.bootstrap) {
+            bootstrap.Tab.getOrCreateInstance(btn).show();
+            if (question) {
+                // Scroll once the answer above has closed and this one is open.
+                question.addEventListener('shown.bs.collapse', function () {
+                    question.closest('.faq-item').scrollIntoView();
+                }, { once: true });
+                bootstrap.Collapse.getOrCreateInstance(question, { toggle: false }).show();
+            }
+            setTimeout(function () {
+                (question ? question.closest('.faq-item') : document.getElementById('faqTabs')).scrollIntoView();
+            }, 0);
+        }
+    }
+    openTabFromHash();
+    window.addEventListener('hashchange', openTabFromHash);
+});
+</script>
 
 <?php get_footer(); ?>

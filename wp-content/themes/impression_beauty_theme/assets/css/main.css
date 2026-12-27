@@ -2451,3 +2451,503 @@ textarea.contact-input {
     background: var(--primary);
     color: #fff;
 }
+
+/* "Discover Treatment →" link on service page cards */
+.card-link-more {
+    display: inline-block;
+    margin-top: 14px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.card-link-more:hover {
+    text-decoration: underline;
+}
+
+/* Keep the duration/tagline pill its natural width inside photo cards */
+.feature-card-body .treatment-duration {
+    align-self: flex-start;
+}
+
+/* ═══════════════════════════════════════════
+   TREATMENT PAGE (sub-page of a Service Page)
+═══════════════════════════════════════════ */
+.treatment-hero {
+    padding: 120px 0 50px;
+}
+
+.treatment-hero .service-hero-title {
+    font-size: 2.6rem;
+}
+
+.treatment-breadcrumb {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 28px;
+}
+
+.treatment-breadcrumb a {
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.treatment-breadcrumb a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+.treatment-breadcrumb span {
+    margin: 0 6px;
+}
+
+.treatment-breadcrumb [aria-current] {
+    margin: 0;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.treatment-block {
+    background: linear-gradient(135deg, var(--palette-linen) 0%, var(--palette-blush) 100%);
+    border: 1px solid rgba(217, 198, 185, 0.5);
+    border-radius: 28px;
+    padding: 36px 40px;
+    margin-bottom: 24px;
+}
+
+.treatment-block-title {
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--palette-espresso);
+    margin-bottom: 18px;
+}
+
+.treatment-block .page-content ul {
+    padding-left: 1.2rem;
+    margin-bottom: 0;
+}
+
+.treatment-block .treatment-card {
+    background: rgba(255, 255, 255, 0.45);
+    padding: 22px 22px;
+}
+
+.treatment-sidebar {
+    position: sticky;
+    top: 110px;
+}
+
+.treatment-side-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 26px;
+    margin-bottom: 20px;
+}
+
+
+
+
+
+.treatment-side-title {
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.treatment-side-title a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.treatment-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.treatment-nav-list a {
+    display: block;
+    padding: 8px 14px;
+    border-radius: 50px;
+    color: var(--dark);
+    text-decoration: none;
+    font-size: 0.92rem;
+}
+
+.treatment-nav-list a:hover {
+    background: var(--light-warm);
+}
+
+.treatment-nav-list a.active {
+    background: var(--primary);
+    color: #fff;
+}
+
+.treatment-prev-next {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.treatment-prev-next a {
+    flex: 1;
+    max-width: 50%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 16px 22px;
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.treatment-prev-next a small {
+    display: block;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.treatment-prev-next .next {
+    text-align: right;
+    margin-left: auto;
+}
+
+@media (max-width: 991px) {
+    .treatment-sidebar {
+        position: static;
+    }
+
+    .treatment-block {
+        padding: 26px 22px;
+    }
+}
+
+/* White background on the Service Page template and its Treatment sub-pages (the hero keeps its beige) */
+body.page-template-template-service-page,
+body.page-template-template-treatment-page,
+body.page-template-template-service-page .category-section {
+    background: #fff;
+}
+
+/* Treatment Page: photo cards (e.g. treatment areas) */
+.treatment-photo-card {
+    margin: 0;
+}
+
+.treatment-photo-card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 18px;
+    display: block;
+}
+
+.treatment-photo-card figcaption {
+    margin-top: 10px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+/* Treatment Page: icon info cards (e.g. "What You Should Know") */
+.treatment-icon-card {
+    background: var(--accent-sand);
+    border-radius: 18px;
+    padding: 28px 22px;
+    text-align: center;
+    height: 100%;
+}
+
+.treatment-icon-card .line-icon {
+    color: var(--palette-sienna);
+    margin-bottom: 14px;
+}
+
+.treatment-icon-card h5 {
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+.treatment-icon-card p {
+    color: var(--dark);
+    opacity: 0.8;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Small print under cards (both templates) */
+.service-section-note {
+    margin: 18px 0 0;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* Care Guide: short line under the FAQ tabs */
+.faq-tab-subtitle {
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--secondary);
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+/* Keep the tabs clear of the sticky header when a link jumps to them */
+#faqTabs,
+.faq-item,
+#treatments {
+    scroll-margin-top: 130px;
+}
+
+/* ═══════════════════════════════════════════
+   HOME PAGE (from the client's homepage mockup)
+═══════════════════════════════════════════ */
+body.home {
+    background: #fff;
+}
+
+.home-page {
+    --home-beige: #ede5d8;
+    --home-light: #f8f5ef;
+    --home-cream: #fffdf9;
+    --home-ink:   #3f3228;
+    --home-brown: #67503f;
+    color: var(--home-brown);
+}
+
+.home-page h1,
+.home-page h2,
+.home-page h3 {
+    color: var(--home-ink);
+}
+
+.home-page h1 {
+    font-size: clamp(2.3rem, 3.6vw, 3.5rem);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.home-page h2 {
+    font-size: clamp(1.8rem, 2.6vw, 2.5rem);
+    margin-bottom: 14px;
+}
+
+.home-page h3 {
+    font-size: 1.35rem;
+    margin-bottom: 8px;
+}
+
+.home-page p {
+    line-height: 1.65;
+    margin-bottom: 14px;
+}
+
+.home-hero {
+    background: var(--home-beige);
+    padding: 120px 0 48px;
+}
+
+.home-hero p strong {
+    letter-spacing: 1px;
+}
+
+.home-hero-img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+}
+
+.home-section {
+    padding: 48px 0 0;
+}
+
+.home-section--last {
+    padding-bottom: 72px;
+}
+
+.home-title {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.home-eyebrow {
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.home-panel {
+    padding: 32px;
+}
+
+.home-panel--beige { background: var(--home-beige); }
+.home-panel--light { background: var(--home-light); }
+.home-panel--cream { background: var(--home-cream); }
+
+.home-panel-img {
+    width: 100%;
+    aspect-ratio: 5 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+/* Skin longevity band: Restore / Balance / Flourish split by thin lines */
+.home-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.home-pillars > div {
+    padding: 4px 24px;
+    border-left: 1px solid var(--accent-sand);
+}
+
+.home-page .home-pillars h3 {
+    font-size: 1.6rem;
+    color: var(--home-brown);
+}
+
+.home-pillars p {
+    margin-bottom: 0;
+}
+
+/* Care you can trust: icon strip between two thin lines */
+.home-trust {
+    padding: 28px 0;
+    border-top: 1px solid var(--accent-sand);
+    border-bottom: 1px solid var(--accent-sand);
+    text-align: center;
+}
+
+.home-trust .line-icon {
+    color: var(--palette-sienna);
+    margin-bottom: 12px;
+}
+
+.home-page .home-trust h3 {
+    font-size: 1.2rem;
+}
+
+.home-trust p {
+    margin-bottom: 0;
+}
+
+/* Featured experiences: one large photo card, the rest stacked beside it */
+.home-featured {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    grid-auto-rows: minmax(250px, auto);
+    gap: 24px;
+}
+
+.home-featured-card {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: var(--home-brown);
+    color: #fff;
+    text-decoration: none;
+}
+
+.home-featured-card:first-child {
+    grid-row: span 2;
+}
+
+.home-featured-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* Keep the face in view when the large card gets narrow */
+.home-featured-card:first-child img {
+    object-position: left center;
+}
+
+.home-featured-card:hover img {
+    transform: scale(1.04);
+}
+
+.home-featured-text {
+    position: relative;
+    width: 100%;
+    padding: 72px 24px 20px;
+    background: linear-gradient(to top, rgba(40, 30, 20, 0.88), rgba(40, 30, 20, 0.7) 60%, transparent);
+}
+
+.home-page .home-featured-text h3 {
+    color: #fff;
+}
+
+.home-featured-text p {
+    margin-bottom: 8px;
+}
+
+.home-featured-card:hover .home-featured-text > span {
+    text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+    .home-pillars,
+    .home-featured {
+        grid-template-columns: 1fr;
+    }
+
+    .home-featured-card:first-child {
+        grid-row: auto;
+        min-height: 320px;
+    }
+
+    .home-pillars > div {
+        padding: 14px 0;
+        border-left: 0;
+        border-top: 1px solid var(--accent-sand);
+    }
+}
+
+.home-card {
+    height: 100%;
+    padding: 12px 12px 20px;
+    background: var(--home-light);
+}
+
+.home-card--cream {
+    background: var(--home-cream);
+}
+
+.home-card img {
+    width: 100%;
+    aspect-ratio: 20 / 9;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 16px;
+}
+
+.home-page .home-card-tagline {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+}
+
+.home-link {
+    display: table;
+    padding: 4px 0;
+    color: var(--home-ink);
+    text-decoration: none;
+}
+
+.home-link:hover {
+    color: var(--home-ink);
+    text-decoration: underline;
+}
+
+.home-page .testimonials-section {
+    margin-top: 48px;
+}
