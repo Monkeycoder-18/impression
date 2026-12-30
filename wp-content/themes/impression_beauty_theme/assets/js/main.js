@@ -24,7 +24,7 @@
     const slides = document.querySelectorAll('.hero-slide');
     const dots   = document.querySelectorAll('.hero-dot');
 
-    if (!slides.length) return;
+    if (slides.length < 2) return;
 
     let current = 0;
     let timer;

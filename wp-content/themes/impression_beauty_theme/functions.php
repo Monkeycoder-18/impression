@@ -67,7 +67,7 @@ function impression_beauty_enqueue_assets() {
         'impression-main-js',
         get_template_directory_uri() . '/assets/js/main.js',
         [ 'bootstrap-bundle' ],
-        '1.0.0',
+        filemtime( get_template_directory() . '/assets/js/main.js' ),
         true
     );
 }

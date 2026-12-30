@@ -2748,17 +2748,49 @@ body.home {
 .home-hero {
     background: var(--home-beige);
     padding: 120px 0 48px;
+    overflow: hidden;
 }
 
 .home-hero p strong {
     letter-spacing: 1px;
 }
 
-.home-hero-img {
+/* Slides and dots use the .hero-slide / .hero-dot styles above */
+.home-hero-slider {
+    position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
-    object-fit: cover;
-    display: block;
+    overflow: hidden;
+    animation: heroFadeRight 0.9s ease 0.25s both;
+}
+
+.home-hero-slider .hero-slide img {
+    object-position: center;
+}
+
+/* Dots sit on the photo so they don't add height to the banner */
+.home-hero-slider .hero-dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 16px;
+    margin: 0;
+}
+
+.home-hero-slider .hero-dot {
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.home-hero-slider .hero-dot.active {
+    background: var(--secondary);
+}
+
+.home-hero h1 {
+    animation: heroFadeUp 0.8s ease 0.15s both;
+}
+
+.home-hero p {
+    animation: heroFadeUp 0.8s ease 0.3s both;
 }
 
 .home-section {

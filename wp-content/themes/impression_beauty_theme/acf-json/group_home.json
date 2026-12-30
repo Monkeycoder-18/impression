@@ -33,7 +33,26 @@
             "name": "home_hero_image",
             "type": "image",
             "return_format": "array",
-            "preview_size": "medium"
+            "preview_size": "medium",
+            "instructions": "The first photo in the slider."
+        },
+        {
+            "key": "field_6a467d7fb10b0",
+            "label": "More slider photos",
+            "name": "hero-repeater-image",
+            "type": "repeater",
+            "layout": "table",
+            "button_label": "Add an image",
+            "sub_fields": [
+                {
+                    "key": "field_6a467d9fb10b1",
+                    "label": "Image",
+                    "name": "hero-slider-images",
+                    "type": "image",
+                    "return_format": "url",
+                    "preview_size": "medium"
+                }
+            ]
         },
         {
             "key": "field_home_hero_link_1",
