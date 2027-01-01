@@ -338,6 +338,34 @@
                     "preview_size": "thumbnail"
                 },
                 {
+                    "key": "field_about_member_icon",
+                    "label": "Icon",
+                    "name": "member_icon",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "Shown when there is no photo.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "face": "Face",
+                        "hand": "Hand",
+                        "eye": "Eye",
+                        "leaf": "Leaf"
+                    },
+                    "default_value": false,
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 1,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": ""
+                },
+                {
                     "key": "field_about_member_name",
                     "label": "Name / title",
                     "name": "member_name",

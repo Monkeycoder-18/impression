@@ -361,6 +361,20 @@ add_action( 'acf/init', function () {
                         'preview_size'  => 'thumbnail',
                     ],
                     [
+                        'key'          => 'field_about_member_icon',
+                        'label'        => 'Icon',
+                        'name'         => 'member_icon',
+                        'type'         => 'select',
+                        'allow_null'   => 1,
+                        'choices'      => [
+                            'face' => 'Face',
+                            'hand' => 'Hand',
+                            'eye'  => 'Eye',
+                            'leaf' => 'Leaf',
+                        ],
+                        'instructions' => 'Shown when there is no photo.',
+                    ],
+                    [
                         'key'   => 'field_about_member_name',
                         'label' => 'Name / title',
                         'name'  => 'member_name',

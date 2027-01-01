@@ -1565,6 +1565,17 @@ footer ul li a:hover {
     transition: transform 0.4s;
 }
 
+.about-team-img-wrap.is-icon {
+    aspect-ratio: auto;
+    padding: 32px 0 4px;
+    color: #a8702a;
+}
+
+.about-team-img-wrap.is-icon .line-icon {
+    width: 48px;
+    height: 48px;
+}
+
 .about-team-card:hover .about-team-img-wrap img {
     transform: scale(1.05);
 }

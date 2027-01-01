@@ -283,15 +283,7 @@ if ($founder_name || $founder_image) : ?>
 $team_title   = get_field('team_title');
 $team_sub     = get_field('team_subtitle');
 $team_members = get_field('team_members');
-if (!$team_members) {
-    $team_members = [
-        ['member_photo' => 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&h=400&fit=crop&q=80', 'member_name' => 'Senior Therapist',    'member_role' => 'Face Care Specialist'],
-        ['member_photo' => 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=400&fit=crop&q=80',    'member_name' => 'Body Care Therapist', 'member_role' => 'Massage & Body Wellness'],
-        ['member_photo' => 'https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=400&h=400&fit=crop&q=80', 'member_name' => 'Skin Consultant',     'member_role' => 'Eye Care & Skin Analysis'],
-        ['member_photo' => 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop&q=80', 'member_name' => 'Herbal Specialist',   'member_role' => 'Mole & Wart Removal'],
-    ];
-}
-?>
+if ($team_members) : ?>
 <section class="category-section py-5">
     <div class="container">
 
@@ -304,15 +296,19 @@ if (!$team_members) {
             <?php foreach ($team_members as $member) : ?>
                 <div class="col-md-6 col-lg-3">
                     <div class="about-team-card">
-                        <div class="about-team-img-wrap">
+                        <div class="about-team-img-wrap<?php echo $img_url($member['member_photo'] ?? '') ? '' : ' is-icon'; ?>">
                             <?php if ($img_url($member['member_photo'] ?? '')) : ?>
                                 <img src="<?php echo esc_url($img_url($member['member_photo'])); ?>"
                                     alt="<?php echo esc_attr($img_alt($member['member_photo'], $member['member_name'] ?? '')); ?>">
+                            <?php else : ?>
+                                <?php echo impression_line_icon($member['member_icon'] ?? ''); ?>
                             <?php endif; ?>
                         </div>
                         <div class="about-team-info">
                             <h6><?php echo esc_html($member['member_name'] ?? ''); ?></h6>
-                            <p><?php echo esc_html($member['member_role'] ?? ''); ?></p>
+                            <?php if (!empty($member['member_role'])) : ?>
+                                <p><?php echo esc_html($member['member_role']); ?></p>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>
@@ -321,6 +317,7 @@ if (!$team_members) {
 
     </div>
 </section>
+<?php endif; ?>
 
 <!-- OUR CLINIC -->
 <?php
@@ -432,7 +429,7 @@ if (!$treatment_items) {
                 $t_img  = $treatment['treatment_image'] ?? '';
                 $t_link = !empty($treatment['treatment_link']) ? $treatment['treatment_link'] : home_url('/');
             ?>
-                <div class="col-md-6 col-lg-3">
+                <div class="col-md-6 col-lg-4">
                     <a href="<?php echo esc_url($t_link); ?>" class="about-treatment-card">
                         <img src="<?php echo esc_url($img_url($t_img)); ?>"
                             alt="<?php echo esc_attr($img_alt($t_img, $treatment['treatment_name'] ?? '')); ?>">
